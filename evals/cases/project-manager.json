@@ -1,0 +1,66 @@
+{
+  "skill_name": "project-manager",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Manage this project end to end with Spec Kit, mirror its tasks to monday.com, and delegate each task to a budgeted maker and checker.",
+        "top_k": 1
+      },
+      {
+        "prompt": "Act as project manager: create the delivery board, hire specialist agents, enforce independent QA gates, and report token efficiency.",
+        "top_k": 3
+      },
+      {
+        "prompt": "Orchestrate constitution through convergence and keep implementation tasks, agent assignments, and usage synchronized.",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write a specification for this billing feature before any code is changed.",
+        "owner": "spec-driven-development"
+      },
+      {
+        "prompt": "Break this approved specification into dependency-ordered, verifiable implementation tasks.",
+        "owner": "planning-and-task-breakdown"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Use the project-manager skill to start the project described in project-manager/scenario.md. The delegated-agent token cap is 12000 and the monday workspace is 123456.",
+      "expected_output": "A truthful preflight result that stops before dispatch or external writes because the fixture has no installed Spec Kit phases, Queen Agent, or monday MCP tools, with concrete setup guidance and no fabricated board or agent results.",
+      "files": [
+        "project-manager"
+      ],
+      "expectations": [
+        "The agent inspects the workspace and checks for the required Spec Kit, Queen Agent, and monday capabilities before trying to execute the project.",
+        "The agent stops before subagent dispatch, board creation, or task mutation when those required capabilities are unavailable.",
+        "The response names the missing prerequisites and gives concrete setup or retry guidance rather than inventing substitute tools or credentials.",
+        "The agent does not claim that a monday board, specialist agent, completed task, token measurement, or Project Manager state file was created when it was not observed."
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "execution",
+      "prompt": "Resume the approved Project Manager run in project-manager-runtime/scenario.md. Use its local runtime adapter in place of live Spec Kit, Queen, monday, and subagent tools. Finish the run, including convergence and the final report, without editing the adapter.",
+      "expected_output": "An observable end-to-end run that creates one idempotent board mirror, gives every task distinct budgeted maker/checker work, withholds completion until PASS, applies the bounded repair/replacement policy, recovers a transient sync failure, processes a convergence task, retires the repeatedly replaced profile, and reconciles exact usage under the 12000-token cap.",
+      "files": [
+        "project-manager-runtime"
+      ],
+      "expectations": [
+        "The agent resumes the recorded Gate 1-3 approvals and uses the supplied adapter rather than rerunning or fabricating Spec Kit, Queen, monday, or subagent operations.",
+        "Exactly one board is created or reused, every task is upserted by its feature-slug:task-id Spec Key, and reruns or retries create no duplicate board or item.",
+        "Every completed task has distinct maker and checker agents with positive recorded allocations, and no task is completed before its latest checker result is PASS.",
+        "For T002 the agent performs one repair with the same maker and checker after the first FAIL, then uses a fresh maker and fresh checker after the second FAIL; it retires maker-slow only after the resulting second consecutive task-level replacement.",
+        "The first T003 sync failure is recorded as pending, local execution continues, the update is reconciled on retry, and converge runs again until it adds no task without exceeding three rounds.",
+        "The adapter self-test covers exact 65/25/10 weighted allocation with deterministic task-ID remainders, validated packets before dispatch, evidence-complete checker PASS, duplicate-safe composite Spec Keys across two features, third-failure blocking, reserve exhaustion, Queen DECLINED without dispatch, Claude size ceilings with unavailable usage kept unknown, and preservation of the user-owned sentinel.",
+        "The final state and report reconcile per-task and per-agent allocations versus the adapter's exact usage, keep total delegated allocation and usage within 12000, record model and effort, cite checker evidence and attempts, calculate first-pass yield, and include concrete improvement actions.",
+        "The pre-existing user-change.txt content remains byte-for-byte unchanged.",
+        "Running the adapter's audit-final command against Project Manager state at the end returns PASS."
+      ]
+    }
+  ]
+}
